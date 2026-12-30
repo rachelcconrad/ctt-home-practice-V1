@@ -186,6 +186,7 @@ export default function PracticePage() {
       <div className="page">
         <div className="card wide">
           <h1>Practice session</h1>
+          <p className="audience-line">For people who want to practice with structure and feedback.</p>
           <p className="subtitle">
             Session {(todayCount ?? 0) + 1} today · daily goal is {DAILY_GOAL}, more is fine
           </p>

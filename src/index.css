@@ -977,3 +977,9 @@ button:disabled:hover {
 .voice-chip.voice-inefficient {
   background: var(--voice-inefficient);
 }
+
+.audience-line {
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: var(--text-h);
+}
