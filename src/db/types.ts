@@ -41,6 +41,12 @@ export interface DifferenceAnswers {
   feltDifference: boolean | null;
 }
 
+// End-of-session confidence, 0-10. Separate from the in-practice slider ratings.
+export interface FinalRatings {
+  target: number;
+  inefficient: number;
+}
+
 export interface PracticeSession {
   id: string;
   startedAt: number;
@@ -56,4 +62,5 @@ export interface PracticeSession {
   // Undefined = recorded before the confidence slider existed (legacy).
   ratings?: Rating[];
   discrimination?: DifferenceAnswers;
+  finalRatings?: FinalRatings;
 }

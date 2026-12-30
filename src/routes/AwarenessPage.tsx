@@ -35,12 +35,43 @@ function YesNo({ question, value, onChange }: YesNoProps) {
   );
 }
 
+interface ScaleProps {
+  question: string;
+  voice: 'target' | 'inefficient';
+  value: number | null;
+  onChange: (value: number) => void;
+}
+
+function ZeroToTen({ question, voice, value, onChange }: ScaleProps) {
+  return (
+    <div className="yesno-question">
+      <p className="yesno-text">{question}</p>
+      <div className="scale-buttons" role="group" aria-label={question}>
+        {Array.from({ length: 11 }, (_, n) => (
+          <button
+            key={n}
+            type="button"
+            className={`scale-button voice-${voice}${value === n ? ' selected' : ''}`}
+            aria-pressed={value === n}
+            onClick={() => onChange(n)}
+          >
+            {n}
+          </button>
+        ))}
+      </div>
+      <p className="scale-hint">0 = not at all confident · 10 = completely confident</p>
+    </div>
+  );
+}
+
 export default function AwarenessPage() {
   const { sessionId } = useParams();
   const navigate = useNavigate();
   const [session, setSession] = useState<PracticeSession | null | undefined>(undefined);
   const [heardDifference, setHeardDifference] = useState<boolean | null>(null);
   const [feltDifference, setFeltDifference] = useState<boolean | null>(null);
+  const [targetRating, setTargetRating] = useState<number | null>(null);
+  const [inefficientRating, setInefficientRating] = useState<number | null>(null);
 
   useEffect(() => {
     if (!sessionId) return;
@@ -49,6 +80,10 @@ export default function AwarenessPage() {
       if (s?.discrimination) {
         setHeardDifference(s.discrimination.heardDifference);
         setFeltDifference(s.discrimination.feltDifference);
+      }
+      if (s?.finalRatings) {
+        setTargetRating(s.finalRatings.target);
+        setInefficientRating(s.finalRatings.inefficient);
       }
     });
   }, [sessionId]);
@@ -63,19 +98,37 @@ export default function AwarenessPage() {
   async function handleContinue() {
     if (!session) return;
     if (heardDifference === null || feltDifference === null) return;
-    await saveSession({ ...session, discrimination: { heardDifference, feltDifference } });
+    if (targetRating === null || inefficientRating === null) return;
+    await saveSession({
+      ...session,
+      discrimination: { heardDifference, feltDifference },
+      finalRatings: { target: targetRating, inefficient: inefficientRating },
+    });
     navigate(`/review/${session.id}`);
   }
 
   const both = `${session.targetLabel} and ${session.inefficientLabel}`;
-  const answeredBoth = heardDifference !== null && feltDifference !== null;
+  const answeredAll =
+    heardDifference !== null && feltDifference !== null && targetRating !== null && inefficientRating !== null;
 
   return (
     <div className="page">
       <div className="card wide">
         <h1>Sound and Feel Changes</h1>
-        <p className="subtitle">Answer both questions to see your review.</p>
+        <p className="subtitle">Answer all four questions to continue.</p>
 
+        <ZeroToTen
+          question={`How confident were you in your ${session.targetLabel}?`}
+          voice="target"
+          value={targetRating}
+          onChange={setTargetRating}
+        />
+        <ZeroToTen
+          question={`How confident were you in your ${session.inefficientLabel}?`}
+          voice="inefficient"
+          value={inefficientRating}
+          onChange={setInefficientRating}
+        />
         <YesNo
           question={`Did you hear a difference between ${both}?`}
           value={heardDifference}
@@ -87,7 +140,7 @@ export default function AwarenessPage() {
           onChange={setFeltDifference}
         />
 
-        <button type="button" className="start-another-button" onClick={handleContinue} disabled={!answeredBoth}>
+        <button type="button" className="start-another-button" onClick={handleContinue} disabled={!answeredAll}>
           Continue
         </button>
       </div>

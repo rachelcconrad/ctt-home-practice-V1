@@ -756,3 +756,54 @@ button:disabled:hover {
     opacity: 0;
   }
 }
+
+.scale-buttons {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+
+.scale-button {
+  min-height: 44px;
+  padding: 0;
+  font-size: 1.05rem;
+  color: var(--text-h);
+  background: var(--bg);
+  border: 2px solid var(--border);
+}
+
+.scale-button:hover {
+  background: var(--bg);
+  border-color: var(--text-muted);
+}
+
+.scale-button.selected.voice-target,
+.scale-button.selected.voice-target:hover {
+  background: var(--voice-target);
+  border-color: var(--ctt-ink);
+  color: var(--on-voice);
+}
+
+.scale-button.selected.voice-inefficient,
+.scale-button.selected.voice-inefficient:hover {
+  background: var(--voice-inefficient);
+  border-color: var(--ctt-ink);
+  color: var(--on-voice);
+}
+
+.scale-hint {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* More room for content on phones. */
+@media (max-width: 480px) {
+  .page {
+    padding: 16px 12px;
+  }
+
+  .card {
+    padding: 24px 20px;
+  }
+}

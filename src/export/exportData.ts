@@ -31,6 +31,8 @@ const CSV_HEADER = [
   'time_to_target_s',
   'time_to_return_after_inefficient_s',
   ...INTERVAL_COLUMNS,
+  'end_confidence_target_0_10',
+  'end_confidence_inefficient_0_10',
   'heard_difference',
   'felt_difference',
 ];
@@ -94,6 +96,8 @@ export async function buildExportZip(): Promise<Blob> {
         timeToTargetMs === null ? '' : (timeToTargetMs / 1000).toFixed(1),
         timeToReturnMs === null ? '' : (timeToReturnMs / 1000).toFixed(1),
         ...intervalCells,
+        session.finalRatings?.target ?? '',
+        session.finalRatings?.inefficient ?? '',
         yesNo(session.discrimination?.heardDifference),
         yesNo(session.discrimination?.feltDifference),
       ]),
