@@ -233,7 +233,7 @@ button:focus-visible {
 
 .progress-wrap {
   position: relative;
-  margin: 16px 0 28px;
+  margin: 16px 0 14px;
 }
 
 .progress-track {
@@ -900,4 +900,38 @@ button:disabled:hover {
   color: var(--text-h);
   border: 2px solid var(--border);
   min-width: 96px;
+}
+
+/* Practice screen: make the current part stand out. */
+.progress-segment {
+  opacity: 0.4;
+}
+
+.progress-segment.current {
+  opacity: 1;
+}
+
+.progress-labels {
+  display: flex;
+  margin-bottom: 24px;
+}
+
+.progress-labels span {
+  padding: 0 2px;
+  font-size: 0.8rem;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.progress-labels span.current {
+  font-weight: 800;
+  color: var(--text-h);
+}
+
+.voice-panel-part {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
 }

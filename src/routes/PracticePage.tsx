@@ -194,11 +194,12 @@ export default function PracticePage() {
             <p className="prompt-text">{prompt}</p>
           </div>
           <p className="subtitle">
-            Speak continuously for 2.5 minutes, switching between <strong>{settings.targetLabel}</strong> and{' '}
-            <strong>{settings.inefficientLabel}</strong> as prompted.
+            Talk for 2.5 minutes, switching between <strong>{settings.targetLabel}</strong> and{' '}
+            <strong>{settings.inefficientLabel}</strong>.
           </p>
           <p className="subtitle">
-            A chime tells you when to switch voices, so turn your volume up. Afterward, we'll ask how it went.
+            Your screen shows which voice to use. If your sound is on, you'll also hear a chime. Afterward, we'll ask how
+            it went.
           </p>
           {micError && (
             <p className="form-error" role="alert">
@@ -240,7 +241,7 @@ export default function PracticePage() {
             {SESSION_INTERVALS.map((iv, i) => (
               <div
                 key={i}
-                className={`progress-segment voice-${iv.voice}`}
+                className={`progress-segment voice-${iv.voice}${i === intervalIndex ? ' current' : ''}`}
                 style={{ width: `${((iv.endMs - iv.startMs) / SESSION_DURATION_MS) * 100}%` }}
               />
             ))}
@@ -254,12 +255,26 @@ export default function PracticePage() {
             <polygon points="2,2 12,2 22,22 12,42 2,42 12,22" />
           </svg>
         </div>
+        <div className="progress-labels" aria-hidden="true">
+          {SESSION_INTERVALS.map((iv, i) => (
+            <span
+              key={i}
+              className={i === intervalIndex ? 'current' : ''}
+              style={{ width: `${((iv.endMs - iv.startMs) / SESSION_DURATION_MS) * 100}%` }}
+            >
+              {iv.voice === 'target' ? settings.targetLabel : settings.inefficientLabel}
+            </span>
+          ))}
+        </div>
 
         <p className="prompt-text">{prompt}</p>
 
         <div className={`voice-panel voice-${currentVoice}`}>
           <span className="voice-panel-lead">Use your</span>
           <span className="voice-panel-name">{currentVoiceLabel}</span>
+          <span className="voice-panel-part">
+            Part {intervalIndex + 1} of {SESSION_INTERVALS.length}
+          </span>
         </div>
 
         <button type="button" className="link-button" onClick={handleEndEarly}>
