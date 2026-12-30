@@ -35,6 +35,7 @@ const CSV_HEADER = [
   'end_confidence_inefficient_0_10',
   'heard_difference',
   'felt_difference',
+  'playback',
 ];
 
 function audioExtension(mimeType: string): string {
@@ -100,6 +101,7 @@ export async function buildExportZip(): Promise<Blob> {
         session.finalRatings?.inefficient ?? '',
         yesNo(session.discrimination?.heardDifference),
         yesNo(session.discrimination?.feltDifference),
+        session.playback ?? '',
       ]),
     );
   }

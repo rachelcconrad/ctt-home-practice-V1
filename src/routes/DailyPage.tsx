@@ -46,7 +46,7 @@ export default function DailyPage() {
     {
       key: 'inefficient',
       percent: day.inefficientConfidence,
-      color: 'var(--ctt-coral)',
+      color: 'var(--voice-inefficient)',
       label: inefficientLabel,
       dir: [0.75, -0.35],
       seed: 2,

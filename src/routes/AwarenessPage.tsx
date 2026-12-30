@@ -104,7 +104,7 @@ export default function AwarenessPage() {
       discrimination: { heardDifference, feltDifference },
       finalRatings: { target: targetRating, inefficient: inefficientRating },
     });
-    navigate(`/review/${session.id}`);
+    navigate(`/listen/${session.id}`);
   }
 
   const both = `${session.targetLabel} and ${session.inefficientLabel}`;

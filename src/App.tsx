@@ -4,6 +4,7 @@ import { SessionActivityProvider, useSessionActivity } from './context/SessionAc
 import SetupPage from './routes/SetupPage';
 import PracticePage from './routes/PracticePage';
 import AwarenessPage from './routes/AwarenessPage';
+import ListenPage from './routes/ListenPage';
 import ReviewPage from './routes/ReviewPage';
 import DailyPage from './routes/DailyPage';
 
@@ -55,6 +56,7 @@ export default function App() {
             <Route path="/setup" element={<SetupPage />} />
             <Route path="/practice" element={<PracticePage />} />
             <Route path="/awareness/:sessionId" element={<AwarenessPage />} />
+            <Route path="/listen/:sessionId" element={<ListenPage />} />
             <Route path="/review/:sessionId" element={<ReviewPage />} />
             <Route path="/daily" element={<DailyPage />} />
           </Route>

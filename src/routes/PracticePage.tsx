@@ -105,13 +105,14 @@ export default function PracticePage() {
       if (e.data.size > 0) chunksRef.current.push(e.data);
     };
     recorderRef.current = recorder;
-    recorder.start();
 
     // Re-counted at start (not reused from the ready screen) so a page left
     // open across midnight still numbers the session correctly.
     setSessionNumber((await countSessionsToday()) + 1);
 
     sessionIdRef.current = crypto.randomUUID();
+    // Stamped together so the playback bar lines up with the recording.
+    recorder.start();
     startTimestampRef.current = Date.now();
     finalizingRef.current = false;
     cuedIntervalRef.current = 0;

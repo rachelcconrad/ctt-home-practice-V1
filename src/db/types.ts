@@ -64,4 +64,6 @@ export interface PracticeSession {
   ratings?: Rating[];
   discrimination?: DifferenceAnswers;
   finalRatings?: FinalRatings;
+  // Whether they played the recording back or skipped it.
+  playback?: 'listened' | 'skipped';
 }
