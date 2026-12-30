@@ -189,6 +189,16 @@ export default function PracticePage() {
           <p className="subtitle">
             Session {(todayCount ?? 0) + 1} today · daily goal is {DAILY_GOAL}, more is fine
           </p>
+          <div className="your-voices">
+            <div className="your-voices-head">
+              <span className="prompt-preview-label">Your voices</span>
+              <Link to="/setup" className="rename-link">
+                Change names
+              </Link>
+            </div>
+            <span className="voice-chip voice-target">{settings.targetLabel}</span>
+            <span className="voice-chip voice-inefficient">{settings.inefficientLabel}</span>
+          </div>
           <div className="prompt-preview">
             <span className="prompt-preview-label">Today's prompt</span>
             <p className="prompt-text">{prompt}</p>

@@ -935,3 +935,45 @@ button:disabled:hover {
   font-size: 0.9rem;
   font-weight: 600;
 }
+
+.your-voices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.your-voices-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.your-voices-head .prompt-preview-label {
+  margin: 0;
+}
+
+.rename-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  color: var(--text-h);
+}
+
+.voice-chip {
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  color: var(--on-voice);
+  overflow-wrap: anywhere;
+}
+
+.voice-chip.voice-target {
+  background: var(--voice-target);
+}
+
+.voice-chip.voice-inefficient {
+  background: var(--voice-inefficient);
+}

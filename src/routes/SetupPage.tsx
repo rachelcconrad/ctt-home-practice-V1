@@ -93,11 +93,11 @@ export default function SetupPage() {
     <div className="page">
       <div className="page-stack">
       <div className="card">
-        <h1>Voice labels</h1>
+        <h1>{isFirstTimeSetup ? 'Voice labels' : 'Name your voices'}</h1>
         <p className="subtitle">
           {isFirstTimeSetup
             ? "Set the patient's two personalized voice labels before their first session. These appear everywhere in the app."
-            : 'Update the voice labels used throughout the app.'}
+            : 'You can change what you call each voice at any time.'}
         </p>
 
         {!isFirstTimeSetup && (
@@ -107,7 +107,7 @@ export default function SetupPage() {
         )}
 
         <form onSubmit={handleSubmit} noValidate>
-          <label htmlFor="targetLabel">Target voice label</label>
+          <label htmlFor="targetLabel">{isFirstTimeSetup ? 'Target voice label' : "Voice you're building"}</label>
           <input
             id="targetLabel"
             type="text"
@@ -117,7 +117,9 @@ export default function SetupPage() {
             autoComplete="off"
           />
 
-          <label htmlFor="inefficientLabel">Inefficient voice label</label>
+          <label htmlFor="inefficientLabel">
+            {isFirstTimeSetup ? 'Inefficient voice label' : "Voice you're comparing it with"}
+          </label>
           <input
             id="inefficientLabel"
             type="text"
