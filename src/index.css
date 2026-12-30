@@ -267,89 +267,35 @@ button:focus-visible {
   filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.35));
 }
 
-.rating-panel {
+.voice-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   border-radius: 14px;
-  padding: 22px 18px 18px;
-  margin: 20px 0;
+  padding: 40px 18px;
+  margin: 24px 0;
   color: var(--on-voice);
   text-align: center;
 }
 
-.rating-panel.voice-target {
+.voice-panel.voice-target {
   background: var(--voice-target);
 }
 
-.rating-panel.voice-inefficient {
+.voice-panel.voice-inefficient {
   background: var(--voice-inefficient);
 }
 
-.rating-voice {
-  display: block;
-  font-size: 1.75rem;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.rating-question {
-  margin-top: 8px;
+.voice-panel-lead {
   font-size: 1rem;
-  opacity: 0.95;
+  font-weight: 600;
 }
 
-.rating-scale {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 22px;
-}
-
-.rating-scale svg {
-  flex: none;
-}
-
-.confidence-slider {
-  position: relative;
-  flex: 1;
-  height: 56px;
-  margin: 0 8px;
-  cursor: pointer;
-  touch-action: none;
-  user-select: none;
-  border-radius: 28px;
-}
-
-.confidence-slider:focus-visible {
-  outline: 3px solid var(--ctt-ink);
-  outline-offset: 2px;
-}
-
-.confidence-rail {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  height: 10px;
-  margin-top: -5px;
-  border-radius: 5px;
-  background: rgba(17, 74, 84, 0.22);
-}
-
-.confidence-thumb {
-  position: absolute;
-  top: 50%;
-  width: 40px;
-  height: 40px;
-  margin: -20px 0 0 -20px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
-  pointer-events: none;
-}
-
-.confidence-thumb.untouched {
-  background: transparent;
-  border: 3px dashed rgba(17, 74, 84, 0.55);
-  box-shadow: none;
+.voice-panel-name {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
 }
 
 .link-button {
@@ -584,10 +530,6 @@ button:disabled:hover {
   line-height: 1.2;
 }
 
-.confidence-slider.locked {
-  cursor: default;
-}
-
 .timeline-row-label.sentence-case {
   text-transform: none;
   letter-spacing: 0;
@@ -806,4 +748,8 @@ button:disabled:hover {
   .card {
     padding: 24px 20px;
   }
+}
+
+.rating-boxes.two {
+  grid-template-columns: 1fr 1fr;
 }

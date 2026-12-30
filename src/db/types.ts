@@ -41,7 +41,8 @@ export interface DifferenceAnswers {
   feltDifference: boolean | null;
 }
 
-// End-of-session confidence, 0-10. Separate from the in-practice slider ratings.
+// End-of-session confidence, 0-10. Replaces the in-practice slider, which
+// `ratings` still records for sessions made before this change.
 export interface FinalRatings {
   target: number;
   inefficient: number;

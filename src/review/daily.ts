@@ -1,8 +1,8 @@
 import type { PracticeSession } from '../db/types';
 
 export interface DailySummary {
-  // Mean 0-100 confidence across every rating made in target periods / in
-  // negative-practice periods, over all of the day's sessions. Null = no ratings.
+  // Mean confidence (0-100) for each voice over the day's sessions, from the
+  // end-of-session 0-10 answers. Null = no ratings.
   targetConfidence: number | null;
   inefficientConfidence: number | null;
   // % of the day's answered sessions where the patient said yes. Null = no answers.
@@ -21,13 +21,18 @@ function yesPercent(answers: (boolean | null | undefined)[]): number | null {
   return Math.round((100 * answered.filter(Boolean).length) / answered.length);
 }
 
-// Sessions recorded before the slider / awareness questions simply contribute
-// nothing to the numbers they don't have.
+// Sessions recorded with the old in-practice slider use those ratings instead;
+// sessions without either contribute nothing to the confidence numbers.
 export function summarizeDay(sessions: PracticeSession[]): DailySummary {
   const target: number[] = [];
   const inefficient: number[] = [];
   for (const s of sessions) {
-    for (const r of s.ratings ?? []) (r.voice === 'target' ? target : inefficient).push(r.value);
+    if (s.finalRatings) {
+      target.push(s.finalRatings.target * 10);
+      inefficient.push(s.finalRatings.inefficient * 10);
+    } else {
+      for (const r of s.ratings ?? []) (r.voice === 'target' ? target : inefficient).push(r.value);
+    }
   }
   return {
     targetConfidence: mean(target),

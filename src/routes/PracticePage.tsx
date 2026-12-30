@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { countSessionsToday, saveAudio, saveSession } from '../db/db';
-import type { PracticeSession, Rating } from '../db/types';
+import type { PracticeSession } from '../db/types';
 import { useSettings } from '../hooks/useSettings';
 import { useSessionActivity } from '../context/SessionActivityContext';
 import { pickPrompt } from '../practice/prompts';
@@ -10,10 +10,7 @@ import {
   SESSION_DURATION_MS,
   SESSION_INTERVALS,
   getCurrentIntervalIndex,
-  getCurrentIntervalVoice,
 } from '../practice/protocol';
-import ConfidenceSlider from '../practice/ConfidenceSlider';
-import { ThumbsDown, ThumbsUp } from '../practice/ThumbIcons';
 import { playCue, unlockCues } from '../practice/cues';
 import { useWakeLock } from '../practice/useWakeLock';
 
@@ -36,7 +33,6 @@ export default function PracticePage() {
   const streamRef = useRef<MediaStream | null>(null);
   const recorderRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<Blob[]>([]);
-  const ratingsRef = useRef<Rating[]>([]);
   const finalizingRef = useRef(false);
   const cuedIntervalRef = useRef(0);
   const [showFlash, setShowFlash] = useState(false);
@@ -118,23 +114,11 @@ export default function PracticePage() {
     sessionIdRef.current = crypto.randomUUID();
     startTimestampRef.current = Date.now();
     finalizingRef.current = false;
-    ratingsRef.current = [];
     cuedIntervalRef.current = 0;
     setShowFlash(false);
     setElapsedMs(0);
     setActive(true);
     setPhase('recording');
-  }
-
-  // One rating per practice period: the slider locks after the first release,
-  // and this guard keeps the record to a single entry per period as well.
-  function handleRate(value: number) {
-    if (phase !== 'recording') return;
-    const tMs = Date.now() - startTimestampRef.current;
-    const intervalIndex = getCurrentIntervalIndex(tMs);
-    const alreadyRated = ratingsRef.current.some((r) => getCurrentIntervalIndex(r.tMs) === intervalIndex);
-    if (alreadyRated) return;
-    ratingsRef.current.push({ tMs, voice: getCurrentIntervalVoice(tMs), value });
   }
 
   function handleEndEarly() {
@@ -170,7 +154,6 @@ export default function PracticePage() {
       prompt,
       intervals: SESSION_INTERVALS,
       presses: [],
-      ratings: ratingsRef.current,
     };
 
     await saveSession(session);
@@ -214,11 +197,8 @@ export default function PracticePage() {
             <strong>{settings.inefficientLabel}</strong> as prompted.
           </p>
           <p className="subtitle">
-            As you talk, use the slider button to select your confidence level in achieving your{' '}
-            <strong>{settings.targetLabel}</strong> and <strong>{settings.inefficientLabel}</strong>. Only tell us how
-            confident you are WHEN you reach your intended voice.
+            A chime tells you when to switch voices, so turn your volume up. Afterward, we'll ask how it went.
           </p>
-          <p className="subtitle">A chime tells you when to switch voices. Turn your volume up.</p>
           {micError && (
             <p className="form-error" role="alert">
               {micError}
@@ -238,8 +218,7 @@ export default function PracticePage() {
   }
 
   // phase === 'recording'
-  const currentVoice = getCurrentIntervalVoice(elapsedMs);
-  const currentIntervalIndex = getCurrentIntervalIndex(elapsedMs);
+  const currentVoice = SESSION_INTERVALS[intervalIndex].voice;
   const currentVoiceLabel = currentVoice === 'target' ? settings.targetLabel : settings.inefficientLabel;
 
   return (
@@ -277,18 +256,9 @@ export default function PracticePage() {
 
         <p className="prompt-text">{prompt}</p>
 
-        <div className={`rating-panel voice-${currentVoice}`}>
-          <span className="rating-voice">{currentVoiceLabel}</span>
-          <p className="rating-question">How confident are you that you are in {currentVoiceLabel}?</p>
-          <div className="rating-scale">
-            <ThumbsDown />
-            <ConfidenceSlider
-              key={currentIntervalIndex}
-              ariaLabel={`Confidence that you are in ${currentVoiceLabel}`}
-              onCommit={handleRate}
-            />
-            <ThumbsUp />
-          </div>
+        <div className={`voice-panel voice-${currentVoice}`}>
+          <span className="voice-panel-lead">Use your</span>
+          <span className="voice-panel-name">{currentVoiceLabel}</span>
         </div>
 
         <button type="button" className="link-button" onClick={handleEndEarly}>

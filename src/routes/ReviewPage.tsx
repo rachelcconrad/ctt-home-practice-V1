@@ -44,9 +44,15 @@ export default function ReviewPage() {
   const durationMs = Math.max(1, (session.endedAt ?? session.startedAt) - session.startedAt);
   const feltSegments = computeFeltSegments(session.presses, durationMs);
 
-  // Sessions recorded before the confidence slider have voice-button taps
-  // instead of ratings; they keep their original Felt bar.
-  const isLegacy = session.ratings === undefined;
+  // Older sessions keep the view they were recorded with: voice-button taps
+  // (Felt bar) or in-practice slider ratings (three boxes). New sessions show
+  // the two end-of-session ratings.
+  const hasPresses = session.presses.length > 0;
+  const hasSliderRatings = (session.ratings?.length ?? 0) > 0;
+  const finalBoxes = [
+    { voice: 'target', label: session.targetLabel, value: session.finalRatings?.target },
+    { voice: 'inefficient', label: session.inefficientLabel, value: session.finalRatings?.inefficient },
+  ];
   const ratingSummaries = summarizeRatingsByInterval(session.ratings ?? [], session.intervals);
 
   return (
@@ -67,9 +73,9 @@ export default function ReviewPage() {
             </span>
           </div>
 
-          {isLegacy ? (
+          {hasPresses ? (
             <TimelineBar rowLabel="Felt" segments={feltSegments} durationMs={durationMs} />
-          ) : (
+          ) : hasSliderRatings ? (
             <div className="timeline-row">
               <span className="timeline-row-label sentence-case">% Confident that you produced your intended voice</span>
               <div className="rating-boxes">
@@ -79,6 +85,18 @@ export default function ReviewPage() {
                     <span className="rating-box-label">
                       {summary.voice === 'target' ? session.targetLabel : session.inefficientLabel}
                     </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <div className="timeline-row">
+              <span className="timeline-row-label sentence-case">% Confident that you produced your intended voice</span>
+              <div className="rating-boxes two">
+                {finalBoxes.map((box) => (
+                  <div key={box.voice} className={`rating-box voice-${box.voice}`}>
+                    <span className="rating-box-value">{box.value === undefined ? '—' : `${box.value * 10}%`}</span>
+                    <span className="rating-box-label">{box.label}</span>
                   </div>
                 ))}
               </div>
