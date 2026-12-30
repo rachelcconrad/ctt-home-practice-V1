@@ -7,9 +7,10 @@ This is both a clinical tool and a research data-collection instrument. All data
 ## What it does
 
 - **Clinician setup** — enter the patient's two personalized voice labels once.
-- **Practice session** — a 2.5-minute structured session (1 min target / 30s inefficient / 1 min target) with a progress bar, a conversational prompt, one confidence slider per practice period (thumbs-down to thumbs-up, recorded 0-100), and full-session audio recording.
-- **Sound and Feel Changes** (the auditory-kinesthetic awareness step) — two required yes/no questions after each session.
-- **Session review** — a color key for the patient's two voice labels, the patient's self-rated confidence (%) for each practice period. Timing data (how long each rating took) is captured for the clinician export only. The session audio is recorded and saved on the device but is not played back to the patient.
+- **Practice session** — a 2.5-minute structured session (1 min target / 30s inefficient / 1 min target) with a progress bar showing the current voice, a conversational prompt, a chime and screen flash at each switch, and full-session audio recording. The patient does nothing but talk.
+- **Sound and Feel Changes** — after each session: confidence in each voice (0 to 10) and two yes/no questions (heard / felt a difference), all required.
+- **Listen back** — optional playback with a draggable scrubber split into the three parts, labelled with the patient's own voice names, and a Skip button.
+- **Session review** — the patient's confidence in each voice.
 - **Daily Progress Review** — a reward page unlocked after the 7th session of the day: overlapping painterly circles (sized by percentage) for average confidence in the target and negative-practice voices, and how often the patient felt and heard a difference.
 - **Clinician export** — downloads a single zip with full session data (JSON), a spreadsheet-ready CSV summary, and the audio recordings, for review during appointments.
 
@@ -23,6 +24,10 @@ npm run dev
 ```
 
 Then open the URL it prints (typically `http://localhost:5173`) in your browser. The practice session needs microphone access, which browsers only grant on `localhost` or over HTTPS — running it locally via `npm run dev` satisfies that.
+
+## Testing on a phone
+
+With the phone on the same Wi-Fi as the computer, run `npm run dev:phone` and open `https://<computer-ip>:5443` on the phone (accept the certificate warning; phones only allow the microphone over https).
 
 ## Tech stack
 
