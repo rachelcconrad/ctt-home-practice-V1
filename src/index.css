@@ -983,3 +983,115 @@ button:disabled:hover {
   font-weight: 600;
   color: var(--text-h);
 }
+
+/* ---- Version 3 look: bright peach accent, rounded type, soft logo shapes ---- */
+h1,
+button,
+.app-title,
+.voice-panel-name,
+.scrubber-now strong,
+.switch-flash strong,
+.rating-box-value {
+  font-family: ui-rounded, 'SF Pro Rounded', system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+
+h1 {
+  font-weight: 800;
+  font-size: 1.65rem;
+  letter-spacing: -0.01em;
+}
+
+/* Short peach underline under each card heading. */
+.card h1::after {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 6px;
+  margin-top: 8px;
+  border-radius: 3px;
+  background: var(--ctt-bright-peach);
+}
+
+.card h1.daily-title::after {
+  margin-inline: auto;
+}
+
+/* Soft shapes echoing the logo, behind everything. */
+.app-shell::before,
+.app-shell::after {
+  content: '';
+  position: fixed;
+  z-index: -1;
+  width: 320px;
+  height: 320px;
+  pointer-events: none;
+}
+
+.app-shell::before {
+  top: 30px;
+  right: -120px;
+  background: var(--ctt-teal);
+  border-radius: 42% 58% 55% 45% / 48% 44% 56% 52%;
+  opacity: 0.22;
+}
+
+.app-shell::after {
+  bottom: -110px;
+  left: -110px;
+  background: var(--ctt-bright-peach);
+  border-radius: 56% 44% 40% 60% / 52% 58% 42% 48%;
+  opacity: 0.28;
+}
+
+.app-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+}
+
+.card {
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(17, 74, 84, 0.09);
+}
+
+/* Main actions: bright peach with dark teal text. */
+button {
+  font-weight: 800;
+  color: var(--ctt-ink);
+  background: var(--ctt-bright-peach);
+  border-radius: 999px;
+}
+
+button:hover {
+  background: #ff8a5b;
+}
+
+button:disabled,
+button:disabled:hover {
+  background: var(--ctt-bright-peach);
+}
+
+.yesno-button,
+.scale-button {
+  border-radius: 14px;
+}
+
+.link-button,
+.link-button:hover {
+  border-radius: 8px;
+}
+
+.prompt-preview,
+.voice-panel,
+.timeline-section {
+  border-radius: 20px;
+}
+
+.play-button,
+.card > button:not(.link-button),
+.card form button {
+  min-height: 54px;
+  font-size: 1.1rem;
+  width: 100%;
+}

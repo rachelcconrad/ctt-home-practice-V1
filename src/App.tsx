@@ -14,6 +14,7 @@ function Layout() {
     <div className="app-shell">
       <header className="app-header">
         <Link to="/" className="app-title">
+          <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width="30" height="30" />
           CTT Practice
         </Link>
         {!active && (
