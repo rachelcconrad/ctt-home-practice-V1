@@ -244,7 +244,8 @@ export default function PracticePage() {
       )}
       <div className="card wide">
         <h1>
-          Practice Session {sessionNumber}/{DAILY_GOAL}
+          Practice Session {sessionNumber}
+          {sessionNumber <= DAILY_GOAL && `/${DAILY_GOAL}`}
         </h1>
 
         <div className="progress-wrap">
