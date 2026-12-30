@@ -710,3 +710,49 @@ button:disabled:hover {
 .card.daily-card .daily-caption {
   color: #4f727b;
 }
+
+/* Full-screen flash at each voice switch. A single fade, never strobing; it
+   ignores touches so the slider underneath stays usable. */
+.switch-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px;
+  text-align: center;
+  color: var(--on-voice);
+  pointer-events: none;
+  animation: switch-flash 1.6s ease-out forwards;
+}
+
+.switch-flash.voice-target {
+  background: var(--voice-target);
+}
+
+.switch-flash.voice-inefficient {
+  background: var(--voice-inefficient);
+}
+
+.switch-flash span {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.switch-flash strong {
+  font-size: 3rem;
+  line-height: 1.1;
+}
+
+@keyframes switch-flash {
+  0%,
+  65% {
+    opacity: 0.96;
+  }
+  100% {
+    opacity: 0;
+  }
+}

@@ -14,6 +14,8 @@ import {
 } from '../practice/protocol';
 import ConfidenceSlider from '../practice/ConfidenceSlider';
 import { ThumbsDown, ThumbsUp } from '../practice/ThumbIcons';
+import { playCue, unlockCues } from '../practice/cues';
+import { useWakeLock } from '../practice/useWakeLock';
 
 type Phase = 'ready' | 'recording' | 'finalizing';
 
@@ -36,6 +38,21 @@ export default function PracticePage() {
   const chunksRef = useRef<Blob[]>([]);
   const ratingsRef = useRef<Rating[]>([]);
   const finalizingRef = useRef(false);
+  const cuedIntervalRef = useRef(0);
+  const [showFlash, setShowFlash] = useState(false);
+
+  useWakeLock(phase === 'recording');
+
+  // Chime, buzz and flash each time the voice to use changes.
+  const intervalIndex = getCurrentIntervalIndex(elapsedMs);
+  useEffect(() => {
+    if (phase !== 'recording' || intervalIndex === cuedIntervalRef.current) return;
+    cuedIntervalRef.current = intervalIndex;
+    playCue(SESSION_INTERVALS[intervalIndex].voice);
+    setShowFlash(true);
+    const id = window.setTimeout(() => setShowFlash(false), 1600);
+    return () => window.clearTimeout(id);
+  }, [phase, intervalIndex]);
 
   useEffect(() => {
     if (phase !== 'ready') return;
@@ -70,6 +87,7 @@ export default function PracticePage() {
   async function handleStart() {
     if (!settings) return;
     setMicError(null);
+    unlockCues();
 
     if (typeof MediaRecorder === 'undefined') {
       setMicError('This browser does not support audio recording, which practice sessions require.');
@@ -101,6 +119,8 @@ export default function PracticePage() {
     startTimestampRef.current = Date.now();
     finalizingRef.current = false;
     ratingsRef.current = [];
+    cuedIntervalRef.current = 0;
+    setShowFlash(false);
     setElapsedMs(0);
     setActive(true);
     setPhase('recording');
@@ -198,6 +218,7 @@ export default function PracticePage() {
             <strong>{settings.targetLabel}</strong> and <strong>{settings.inefficientLabel}</strong>. Only tell us how
             confident you are WHEN you reach your intended voice.
           </p>
+          <p className="subtitle">A chime tells you when to switch voices. Turn your volume up.</p>
           {micError && (
             <p className="form-error" role="alert">
               {micError}
@@ -223,6 +244,12 @@ export default function PracticePage() {
 
   return (
     <div className="page">
+      {showFlash && (
+        <div className={`switch-flash voice-${currentVoice}`} role="status">
+          <span>Switch to</span>
+          <strong>{currentVoiceLabel}</strong>
+        </div>
+      )}
       <div className="card wide">
         <h1>
           Practice Session {sessionNumber}/{DAILY_GOAL}
